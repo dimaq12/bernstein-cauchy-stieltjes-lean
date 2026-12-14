@@ -1,5 +1,9 @@
 # Power conjugations of Bernstein functions and products of generalised Stieltjes transforms
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173381.svg)](https://doi.org/10.5281/zenodo.25173381)
+
+Author: Dmitry Serikov (dmitry.serikoff@gmail.com) · Repository: https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean · Zenodo DOI: [10.5281/zenodo.25173381](https://doi.org/10.5281/zenodo.25173381) (all versions: [10.5281/zenodo.25173380](https://doi.org/10.5281/zenodo.25173380))
+
 Lean 4 formalisation accompanying the paper
 [*Power conjugations of Bernstein functions and products of generalised Stieltjes transforms*](paper/bernstein_cauchy_stieltjes.pdf).
 
