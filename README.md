@@ -31,6 +31,8 @@ $\nu \in \mathcal M^+_{2k+2l}(\mathbb R)$ with $\mathcal C_{2k}[\mu_1]\,\mathcal
 | no positive measure modulo polynomials of lower degree (lacunary step) | `CauchyProductIntegerLatticeComplete.no_nonneg_measure_of_neg_profile_mod_poly` |
 | positivity for $\alpha_1 + \alpha_2 < 1$ (kernel bounds) | `CauchyProductPositivity.feynman_mass_bound` |
 | obstruction exponents | `CauchyProductPositivity.exists_obstruction_exponents` |
+| Hankel functionals are nonnegative for functions with completely monotone derivative | `BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg` |
+| conditional obstruction at $\alpha = 961/1000$ (sign certified by interval arithmetic, see `scripts/`) | `BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate` |
 
 All names are in the namespace `OperatorTheoryNotes`; the first component is the module. The
 appendix of the paper lists the declarations for each formalised step; the remaining steps
@@ -55,16 +57,17 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 384 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 406 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `OperatorTheoryNotes/` | Lean 4 library, 10 modules (namespace `OperatorTheoryNotes`) |
+| `OperatorTheoryNotes/` | Lean 4 library, 11 modules (namespace `OperatorTheoryNotes`) |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
+| `scripts/` | Python scripts reproducing the numerical experiments of the paper (see `scripts/README.md`) |
 | `paper/bernstein_cauchy_stieltjes.tex`, `.pdf` | the paper (with `refs_34.bib`, `extra_refs_34.bib`) |
 
 The modules are the minimal set closed under `import` containing the modules cited in the
