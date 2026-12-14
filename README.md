@@ -27,12 +27,19 @@ $\nu \in \mathcal M^+_{2k+2l}(\mathbb R)$ with $\mathcal C_{2k}[\mu_1]\,\mathcal
 | combinatorial identities | `KolmogorovLevySokal.comb_telescope` |
 | geometric means and sectoriality | `SectorialGeometricMeanCounterexample.geometric_mean_npPlus_without_limit` |
 | products at all even orders | `CauchyProductAllEvenCorners.exists_cauchyTransform_even_mul_even_eq` |
+| integer orders with an odd entry: sign of the renormalised profile | `CauchyProductIntegerLatticeComplete.integer_profile_nonneg_outside_iff_even_even` |
+| no positive measure modulo polynomials of lower degree (lacunary step) | `CauchyProductIntegerLatticeComplete.no_nonneg_measure_of_neg_profile_mod_poly` |
 | positivity for $\alpha_1 + \alpha_2 < 1$ (kernel bounds) | `CauchyProductPositivity.feynman_mass_bound` |
 | obstruction exponents | `CauchyProductPositivity.exists_obstruction_exponents` |
 
 All names are in the namespace `OperatorTheoryNotes`; the first component is the module. The
 appendix of the paper lists the declarations for each formalised step; the remaining steps
-(in particular the perturbation argument at $\alpha = 1$) are proved in the paper.
+(in particular the perturbation argument at $\alpha = 1$) are proved in the paper. On the positive
+integer lattice the paper proves that the product of two generalised Cauchy transforms of positive
+measures is always such a transform exactly when both orders are even; the even direction is
+formalised at measure level, the odd direction through its algebraic and elementary analytic
+ingredients (`CauchyProductIntegerLatticeComplete`), while the uniqueness of representing measures
+via Stieltjes inversion and the assembly of the counterexample are proved in the paper.
 
 ## Building
 
@@ -48,14 +55,14 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 353 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 384 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `OperatorTheoryNotes/` | Lean 4 library, 9 modules (namespace `OperatorTheoryNotes`) |
+| `OperatorTheoryNotes/` | Lean 4 library, 10 modules (namespace `OperatorTheoryNotes`) |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `paper/bernstein_cauchy_stieltjes.tex`, `.pdf` | the paper (with `refs_34.bib`, `extra_refs_34.bib`) |

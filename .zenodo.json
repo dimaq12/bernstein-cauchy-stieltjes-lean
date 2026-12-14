@@ -20,7 +20,7 @@
     "Lean 4",
     "Mathlib"
   ],
-  "description": "Paper and Lean 4 formalisation. We show that power conjugation does not preserve the class of Bernstein functions for exponents close to 1, and that products of generalised Cauchy transforms of positive measures are again such transforms at all even pairs of orders. The finite and integral ingredients and the even-order product theorem are formalised in Lean (9 modules); the perturbation step and the Banach-space consequences are proved on paper, and numerical thresholds are labelled as numerical. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
+  "description": "Paper and Lean 4 formalisation. We show that power conjugation does not preserve the class of Bernstein functions for exponents close to 1, and that products of generalised Cauchy transforms of positive measures are again such transforms at all even pairs of orders. The finite and integral ingredients and the even-order product theorem are formalised in Lean (10 modules); the perturbation step and the Banach-space consequences are proved on paper, and numerical thresholds are labelled as numerical. The Lean 4 sources build with Mathlib v4.36.0; an axiom audit (AxiomAudit.lean) checks that every audited declaration depends at most on the standard axioms propext, Classical.choice and Quot.sound, with no sorry and no native_decide.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/dimaq12/bernstein-cauchy-stieltjes-lean",
