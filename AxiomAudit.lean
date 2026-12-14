@@ -10,16 +10,21 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
     lake env lean AxiomAudit.lean
 -/
 
--- BernsteinExplicitRationalAlphaBound (22 declarations)
+-- BernsteinExplicitRationalAlphaBound (30 declarations)
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.HasLaplaceBernsteinRep
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.alpha0
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffAt_powerSubst
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffAt_powerSubst_cert
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.contDiffOn_powerSubst
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.dCert
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_eq_integral
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.hasDerivAt_signedMoment
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.integrable_abs_pow_mul_exp
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.integrable_of_le_abs_pow_mul_exp
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.iteratedDeriv_powerSubst_eq_within
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.iteratedDeriv_succ_eq_moment
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.m0
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.m0_pos
@@ -32,6 +37,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCertList
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCertList_length
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_dCert
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_eq_list
+#print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.qCert_eq_zero_of_lt
 #print axioms OperatorTheoryNotes.BernsteinExplicitRationalAlphaBound.signedMoment
 
 -- BernsteinPhaseAndSectorialMean (11 declarations)

@@ -33,6 +33,7 @@ $\nu \in \mathcal M^+_{2k+2l}(\mathbb R)$ with $\mathcal C_{2k}[\mu_1]\,\mathcal
 | obstruction exponents | `CauchyProductPositivity.exists_obstruction_exponents` |
 | Hankel functionals are nonnegative for functions with completely monotone derivative | `BernsteinExplicitRationalAlphaBound.hankelFunctional_nonneg` |
 | conditional obstruction at $\alpha = 961/1000$ (sign certified by interval arithmetic, see `scripts/`) | `BernsteinExplicitRationalAlphaBound.not_hasLaplaceBernsteinRep_powerSubst_of_certificate` |
+| $g=(1-e^{-x^{\alpha}})^{1/\alpha}$ is $C^\infty$ on $(0,\infty)$; Lean derivatives are classical | `BernsteinExplicitRationalAlphaBound.hasDerivAt_iteratedDeriv_powerSubst` |
 
 All names are in the namespace `OperatorTheoryNotes`; the first component is the module. The
 appendix of the paper lists the declarations for each formalised step; the remaining steps
@@ -40,8 +41,10 @@ appendix of the paper lists the declarations for each formalised step; the remai
 integer lattice the paper proves that the product of two generalised Cauchy transforms of positive
 measures is always such a transform exactly when both orders are even; the even direction is
 formalised at measure level, the odd direction through its algebraic and elementary analytic
-ingredients (`CauchyProductIntegerLatticeComplete`), while the uniqueness of representing measures
-via Stieltjes inversion and the assembly of the counterexample are proved in the paper.
+ingredients: `CauchyProductIntegerLatticeComplete` formalises the regularised-kernel
+tail-vanishing step of Lemma 4.9 and the profile/polynomial-domination steps, while the
+Stieltjes–Poisson inversion and the full assembly
+$\mathcal U\cap\mathbb N_+^2=(2\mathbb N_+)^2$ are proved analytically in Section 4 of the paper.
 
 ## Building
 
@@ -57,7 +60,7 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 406 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 414 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents

@@ -179,6 +179,34 @@ def rebuild(alpha, m, d, prec, digits):
     return [int(mp.nint(v / mx * mp.mpf(10) ** digits)) for v in y]
 
 
+def _dyadic(man, exp):
+    """The exact rational number man * 2**exp."""
+    man, exp = int(man), int(exp)
+    return Fraction(man * 2 ** exp) if exp >= 0 else Fraction(man, 2 ** (-exp))
+
+
+def _order(x):
+    """Rough decimal order of magnitude of a nonnegative Fraction, as a string '1e<k>'."""
+    if x == 0:
+        return "0"
+    k = len(str(x.numerator)) - len(str(x.denominator))
+    return f"1e{k}"
+
+
+def arb_endpoints_exact(x):
+    """Exact endpoints [mid - rad, mid + rad] of an Arb ball, as Fractions."""
+    mid = _dyadic(*x.mid().man_exp())
+    rad = _dyadic(*x.rad().man_exp())
+    return mid - rad, mid + rad
+
+
+def iv_endpoints_exact(x):
+    """Exact endpoints of an mpmath.iv interval, as Fractions (from the raw mpf tuples)."""
+    from mpmath.libmp import to_rational
+    a, b = x._mpi_
+    return Fraction(*to_rational(a)), Fraction(*to_rational(b))
+
+
 def main():
     checks = []
     alpha, m, q = load_certificate()
@@ -214,11 +242,17 @@ def main():
     print(f"[B: mpmath.iv] Phi(q) in [{nstr(mpf(phiB.a), 12)}, {nstr(mpf(phiB.b), 12)}]   ({tB:.2f} s)")
     checks.append(("B: the mpmath interval for Phi(q) lies in (-oo, 0)", bool(phiB.b < 0)))
 
-    # the two enclosures must intersect
-    loA = phiA.mid() - phiA.rad()
-    lo = max(float(loA.str(17, radius=False)), float(nstr(mpf(phiB.a), 17)))
-    hi = min(float(upperA.str(17, radius=False)), float(nstr(mpf(phiB.b), 17)))
-    checks.append(("A and B enclosures are consistent (overlap)", lo <= hi))
+    # the two enclosures must intersect; the endpoints are compared as exact rationals
+    # (the Arb midpoint and radius and the mpmath.iv endpoints are dyadic numbers, converted
+    # without rounding), not after conversion to 53-bit floats
+    loA, hiA = arb_endpoints_exact(phiA)
+    loB, hiB = iv_endpoints_exact(phiB)
+    lo, hi = max(loA, loB), min(hiA, hiB)
+    ok_overlap = lo <= hi
+    print(f"[A vs B]       exact overlap of the enclosures: {ok_overlap};  widths: "
+          f"A ~ {_order(hiA - loA)}, B ~ {_order(hiB - loB)}, overlap ~ "
+          f"{_order(hi - lo) if ok_overlap else 'empty'}")
+    checks.append(("A and B enclosures are consistent (exact overlap)", ok_overlap))
 
     # sanity: alpha = 1/2 control.  For a = 1/2, g(x) = (1 - e^{-sqrt x})^2 is a Bernstein
     # function (Gomilko-Tomilov), so no Hankel functional can be negative there.
