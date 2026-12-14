@@ -38,20 +38,6 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.BernsteinPowerSubstitutionCounterexample.integral_Ioi_zero_eq
 #print axioms OperatorTheoryNotes.BernsteinPowerSubstitutionCounterexample.integral_test_weight_lt
 
--- BochnerStieltjesCalculus (12 declarations)
-#print axioms OperatorTheoryNotes.aestronglyMeasurable_resolventFun
-#print axioms OperatorTheoryNotes.continuousOn_resolventFun
-#print axioms OperatorTheoryNotes.integrableOn_resolventFun
-#print axioms OperatorTheoryNotes.norm_stieltjesBochner_le
-#print axioms OperatorTheoryNotes.operator_comm_stieltjesBochner
-#print axioms OperatorTheoryNotes.resolventFun
-#print axioms OperatorTheoryNotes.resolventFun_nonpos
-#print axioms OperatorTheoryNotes.resolventFun_operator_comm
-#print axioms OperatorTheoryNotes.resolventFun_pos
-#print axioms OperatorTheoryNotes.stieltjesBochner
-#print axioms OperatorTheoryNotes.stieltjesBochner_dirac_eq_stieltjesSum
-#print axioms OperatorTheoryNotes.stieltjesBochner_mul
-
 -- CauchyProductAllEvenCorners (69 declarations)
 #print axioms OperatorTheoryNotes.CauchyProductAllEvenCorners.betaConst
 #print axioms OperatorTheoryNotes.CauchyProductAllEvenCorners.betaConst_comm
@@ -394,12 +380,3 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`. Run with
 #print axioms OperatorTheoryNotes.SectorialGeometricMeanCounterexample.unbounded_multiplier_of_unbounded_signs
 #print axioms OperatorTheoryNotes.SectorialGeometricMeanCounterexample.σe
 #print axioms OperatorTheoryNotes.SectorialGeometricMeanCounterexample.σo
-
--- StieltjesResolventCalculus (7 declarations)
-#print axioms OperatorTheoryNotes.norm_stieltjesSum_le
-#print axioms OperatorTheoryNotes.resolvent_lipschitz_bound
-#print axioms OperatorTheoryNotes.resolvent_mul_comm
-#print axioms OperatorTheoryNotes.resolvent_mul_of_ne
-#print axioms OperatorTheoryNotes.stieltjesSum
-#print axioms OperatorTheoryNotes.stieltjesSum_mul
-#print axioms OperatorTheoryNotes.stieltjesSum_mul_comm

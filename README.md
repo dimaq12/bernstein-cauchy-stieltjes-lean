@@ -36,7 +36,7 @@ appendix of the paper lists the declarations for each formalised step; the remai
 
 ## Building
 
-The library uses Lean `leanprover/lean4:v4.36.0` and Mathlib (`v4.36.0`, pinned in `lake-manifest.json`), together with the package FracLap (pinned commit).
+The library uses Lean `leanprover/lean4:v4.36.0` and Mathlib (`v4.36.0`, pinned in `lake-manifest.json`).
 
 ```
 lake exe cache get && lake build
@@ -48,14 +48,14 @@ The axiom audit prints the axioms of every public theorem and definition of the 
 lake env lean AxiomAudit.lean
 ```
 
-All 372 entries depend at most on the standard axioms `propext`, `Classical.choice` and
+All 353 entries depend at most on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`; there is no `sorry` and no use of `native_decide` (`Lean.ofReduceBool`).
 
 ## Contents
 
 | Path | Description |
 |---|---|
-| `OperatorTheoryNotes/` | Lean 4 library, 11 modules (namespace `OperatorTheoryNotes`) |
+| `OperatorTheoryNotes/` | Lean 4 library, 9 modules (namespace `OperatorTheoryNotes`) |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
 | `paper/bernstein_cauchy_stieltjes.tex`, `.pdf` | the paper (with `refs_34.bib`, `extra_refs_34.bib`) |
