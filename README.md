@@ -70,7 +70,7 @@ All 414 entries depend at most on the standard axioms `propext`, `Classical.choi
 | `OperatorTheoryNotes/` | Lean 4 library, 11 modules (namespace `OperatorTheoryNotes`) |
 | `OperatorTheoryNotes.lean` | root file importing all modules |
 | `AxiomAudit.lean` | `#print axioms` for every public declaration |
-| `scripts/` | Python scripts reproducing the numerical experiments of the paper (see `scripts/README.md`) |
+| `scripts/` | Python script verifying the interval certificate at $\alpha=961/1000$ (see `scripts/README.md`) |
 | `paper/bernstein_cauchy_stieltjes.tex`, `.pdf` | the paper (with `refs_34.bib`, `extra_refs_34.bib`) |
 
 The modules are the minimal set closed under `import` containing the modules cited in the
